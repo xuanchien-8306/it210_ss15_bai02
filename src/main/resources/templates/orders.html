@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý đơn hàng</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 30px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    .message {
+      margin: 20px 0;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Hủy Đơn Hàng Khẩn Cấp</h1>
+
+<form action="/cancel" method="post">
+  <input type="number" name="orderId" placeholder="Nhập mã đơn hàng" required>
+  <button type="submit">Hủy đơn</button>
+</form>
+
+<p class="message" th:text="${message}"></p>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Khách hàng</th>
+    <th>Tổng tiền</th>
+    <th>Trạng thái</th>
+  </tr>
+
+  <tr th:each="o : ${orders}">
+    <td th:text="${o.id}"></td>
+    <td th:text="${o.customerName}"></td>
+    <td th:text="${#numbers.formatDecimal(o.totalAmount,0,'COMMA',0,'POINT')} + ' VNĐ'"></td>
+    <td th:text="${o.status}"></td>
+  </tr>
+</table>
+
+</body>
+</html>
